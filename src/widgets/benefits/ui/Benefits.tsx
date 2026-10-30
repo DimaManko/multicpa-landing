@@ -67,7 +67,7 @@ export function Benefits({ locale, title, description, benefits }: Props) {
           <p className={styles.description}>{description}</p>
         </div>
         <img className={styles.snake} src={snake} alt="" aria-hidden="true" draggable={false} />
-        <ul className={styles.cards}>
+        <ul className={locale === 'ru' ? `${styles.cards} ${styles.cardsRu}` : styles.cards}>
           {benefits.map((benefit) => (
             <li className={styles.card} key={benefit}>
               {benefit}

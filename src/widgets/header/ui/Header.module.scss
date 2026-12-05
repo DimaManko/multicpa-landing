@@ -8,39 +8,133 @@
     padding-block: 24px;
 }
 
+.brand {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.brand svg {
+    color: $color-white;
+}
+
 .actions,
 .nav {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 24px;
 }
 
 .link {
     @include font-menu;
+
     line-height: 1;
     letter-spacing: 0;
     text-decoration-thickness: 1px;
 }
 
-@media (max-width: $breakpoint-md) {
-    .header {
-        padding-inline: 20px;
-    }
+.link:focus-visible,
+.brand:focus-visible,
+.menuButton:focus-visible,
+.closeButton:focus-visible {
+    outline: 2px solid $color-yellow;
+    outline-offset: 4px;
+}
 
-    .actions,
-    .nav {
-        gap: 12px;
+@media (hover: hover) {
+    .link:hover {
+        text-decoration: none;
     }
 }
 
-.navButton {
+.menuButton,
+.closeButton {
     padding: 0;
     border: 0;
     background: transparent;
+    color: $color-yellow;
+    font-family: $font-family-base;
+    font-weight: $font-weight-bold;
     cursor: pointer;
 }
 
-.brand svg {
-    filter: brightness(0) invert(1);
+.menuButton {
+    display: none;
+    font-size: 16px;
+    line-height: 1;
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+
+.mobileMenu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    background-color: #560080;
+    color: $color-yellow;
+}
+
+.mobileMenu::backdrop {
+    background-color: #560080;
+}
+
+.menuHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+}
+
+.closeButton {
+    font-size: 32px;
+    line-height: 1;
+}
+
+.menuContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+    padding: 80px 20px 48px;
+}
+
+.mobileNav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+}
+
+.mobileNav .link {
+    font-size: 32px;
+}
+
+.menuLanguage a,
+.menuLanguage span {
+    font-size: 32px;
+}
+
+@media (max-width: $breakpoint-md) {
+    .header {
+        padding: 16px 20px;
+    }
+
+    .actions {
+        display: none;
+    }
+
+    .menuButton {
+        display: inline-block;
+    }
+
+    .brand svg {
+        width: 26px;
+        height: 24px;
+    }
 }

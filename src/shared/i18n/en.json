@@ -4,7 +4,17 @@
     "benefits": "Benefits",
     "joinUs": "Join Us",
     "language": "Language",
-    "home": "Go to homepage"
+    "home": "Go to homepage",
+    "main": "Main",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "navigation": "Main navigation"
+  },
+  "hero": {
+    "title": "Practice",
+    "verb": "Makes",
+    "words": ["Profit", "Growth", "Skills"],
+    "description": "We provide effective solutions, tested and refined on our own products and ad budgets"
   },
   "cta": {
     "getInTouch": "Get in Touch",

@@ -49,6 +49,7 @@
     display: block;
     width: 100%;
     height: auto;
+    user-select: none;
 }
 
 .socials {
@@ -60,28 +61,156 @@
     padding-block: 16px 24px;
 }
 
+.titleLine {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2em;
+    white-space: nowrap;
+}
+
+.wordWindow {
+    display: inline-grid;
+    height: 1lh;
+    overflow: hidden;
+    vertical-align: bottom;
+    color: $color-yellow;
+    flex-shrink: 0;
+}
+
+.word {
+    grid-area: 1 / 1;
+    height: 1lh;
+    white-space: nowrap;
+    animation-duration: 3.6s;
+    animation-timing-function: ease-out;
+    animation-iteration-count: infinite;
+}
+
+.word:nth-child(1) {
+    animation-name: heroProfit;
+}
+
+.word:nth-child(2) {
+    animation-name: heroGrowth;
+}
+
+.word:nth-child(3) {
+    animation-name: heroSkills;
+}
+
+@keyframes heroProfit {
+
+    0%,
+    27.7778% {
+        transform: translateY(0);
+    }
+
+    33.3333% {
+        transform: translateY(100%);
+    }
+
+    33.334%,
+    94.4444% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroGrowth {
+
+    0%,
+    27.7778% {
+        transform: translateY(100%);
+    }
+
+    33.3333%,
+    61.1111% {
+        transform: translateY(0);
+    }
+
+    66.6667%,
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes heroSkills {
+
+    0%,
+    61.1111% {
+        transform: translateY(100%);
+    }
+
+    66.6667%,
+    94.4444% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .word {
+        animation: none;
+        transform: translateY(0);
+    }
+
+    .word:not(:first-child) {
+        visibility: hidden;
+    }
+}
+
 @media (max-width: $breakpoint-md) {
     .screen {
         display: flex;
         flex-direction: column;
         height: auto;
         min-height: 100svh;
-        overflow: visible;
-    }
-
-    .content {
-        grid-template-columns: minmax(0, 1fr);
-        padding-inline: 20px;
+        overflow: hidden;
     }
 
     .header {
         align-self: stretch;
+        flex-shrink: 0;
+    }
+
+    .content {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 32px;
+        padding: 96px 16px 0;
+    }
+
+    .copy {
+        min-width: 0;
+    }
+
+    .title {
+        font-size: 38px;
+        line-height: 0.9;
+        letter-spacing: -0.83px;
+    }
+
+    .description {
+        margin: 16px 0 24px;
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .image {
+        width: 436.93px;
+        max-width: none;
+        height: 448px;
+        margin-left: -26px;
+        object-fit: contain;
     }
 
     .socials {
-        align-self: stretch;
-        padding-inline: 20px;
+        display: none;
     }
-
-
 }

@@ -4,7 +4,17 @@
     "benefits": "Преимущества",
     "joinUs": "С нами",
     "language": "Язык",
-    "home": "На главную"
+    "home": "На главную",
+    "main": "Главная",
+    "menu": "Меню",
+    "closeMenu": "Закрыть меню",
+    "navigation": "Основная навигация"
+  },
+  "hero": {
+    "title": "Practice",
+    "verb": "Makes",
+    "words": ["Profit", "Growth", "Skills"],
+    "description": "Предлагаем эффективные решения, которые уже протестили на своих продуктах и бюджетах"
   },
   "cta": {
     "getInTouch": "Получить профит",

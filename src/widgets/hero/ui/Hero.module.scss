@@ -1,0 +1,245 @@
+.screen {
+    @include screen;
+
+    display: grid;
+}
+
+.header {
+    grid-area: 1 / 1;
+    align-self: start;
+    z-index: 1;
+}
+
+.content {
+    @include container;
+
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 24px;
+    padding-block: 24px;
+}
+
+.title {
+    margin: 0;
+    color: $color-white;
+    font-family: $font-family-base;
+    font-size: 80px;
+    letter-spacing: -1.74px;
+    font-weight: $font-weight-bold;
+    line-height: $font-line-single;
+    text-transform: uppercase;
+}
+
+.accent {
+    color: $color-yellow;
+}
+
+.description {
+    margin: 16px 0 24px;
+    color: $color-white;
+    font-family: $font-family-second;
+    font-size: 16px;
+    font-weight: $font-weight-regular;
+    line-height: 24px;
+    letter-spacing: 0;
+}
+
+.image {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+}
+
+.socials {
+    @include container;
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: 1;
+
+    padding-block: 16px 24px;
+}
+
+.titleLine {
+    display: flex;
+    align-items: baseline;
+    gap: 0.2em;
+    white-space: nowrap;
+}
+
+.wordWindow {
+    display: inline-grid;
+    height: 1lh;
+    overflow: hidden;
+    vertical-align: bottom;
+    color: $color-yellow;
+    flex-shrink: 0;
+}
+
+.word {
+    grid-area: 1 / 1;
+    height: 1lh;
+    white-space: nowrap;
+    animation-duration: 3.6s;
+    animation-timing-function: ease-out;
+    animation-iteration-count: infinite;
+}
+
+.word:nth-child(1) {
+    animation-name: heroProfit;
+}
+
+.word:nth-child(2) {
+    animation-name: heroGrowth;
+}
+
+.word:nth-child(3) {
+    animation-name: heroSkills;
+}
+
+@keyframes heroProfit {
+
+    0%,
+    27.7778% {
+        transform: translateY(0);
+    }
+
+    33.3333% {
+        transform: translateY(100%);
+    }
+
+    33.334%,
+    94.4444% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroGrowth {
+
+    0%,
+    27.7778% {
+        transform: translateY(100%);
+    }
+
+    33.3333%,
+    61.1111% {
+        transform: translateY(0);
+    }
+
+    66.6667%,
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+@keyframes heroSkills {
+
+    0%,
+    61.1111% {
+        transform: translateY(100%);
+    }
+
+    66.6667%,
+    94.4444% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-100%);
+    }
+}
+
+@media (min-width: 769px) {
+    .content {
+        position: relative;
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .copy {
+        position: relative;
+        z-index: 1;
+        width: max-content;
+        max-width: 100%;
+    }
+
+    .description {
+        max-width: 600px;
+    }
+
+    .image {
+        position: absolute;
+        top: 18%;
+        right: 0;
+        width: 60%;
+        height: auto;
+        max-width: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .word {
+        animation: none;
+        transform: translateY(0);
+    }
+
+    .word:not(:first-child) {
+        visibility: hidden;
+    }
+}
+
+@media (max-width: $breakpoint-md) {
+    .screen {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100svh;
+        overflow: hidden;
+    }
+
+    .header {
+        align-self: stretch;
+        flex-shrink: 0;
+    }
+
+    .content {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 32px;
+        padding: 152px 16px 0;
+    }
+
+    .copy {
+        min-width: 0;
+    }
+
+    .title {
+        font-size: 38px;
+        line-height: 0.9;
+        letter-spacing: -0.83px;
+    }
+
+    .description {
+        margin: 16px 0 24px;
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .image {
+        width: 436.93px;
+        max-width: none;
+        height: 448px;
+        margin-left: -26px;
+        object-fit: contain;
+    }
+
+    .socials {
+        display: none;
+    }
+}

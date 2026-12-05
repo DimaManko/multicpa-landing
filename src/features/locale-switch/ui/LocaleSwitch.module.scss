@@ -1,6 +1,6 @@
 .root {
   display: flex;
-  gap: 16px;
+  gap: 0;
 }
 
 .link {
@@ -15,4 +15,12 @@
 .active {
   color: $color-yellow;
   text-decoration: underline;
+}
+
+.separator {
+  color: $color-white;
+  font-family: $font-family-base;
+  font-size: $font-size-menu;
+  font-weight: $font-weight-bold;
+  line-height: $font-line-single;
 }

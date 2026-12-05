@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 
+import { Button } from '@/shared/ui/button'
 import { Modal } from '@/shared/ui/modal'
 
 import ContactForm from './ContactForm'
@@ -18,9 +19,7 @@ const ContactModal = ({ label }: Props) => {
 
   return (
     <>
-      <button type="button" onClick={() => setIsOpen(true)}>
-        {label}
-      </button>
+      <Button onClick={() => setIsOpen(true)}>{label}</Button>
 
       <Modal isOpen={isOpen} onClose={close} labelledBy={titleId} closeLabel="Close">
         <h2 id={titleId} className={styles.title}>

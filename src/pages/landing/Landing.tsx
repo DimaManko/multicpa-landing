@@ -17,7 +17,10 @@ import { SocialLinks } from '@/shared/ui/social-links'
 import type { loader } from './model/loader'
 import { useIsPending } from './model/useIsPending'
 
+import styles from './Landing.module.scss'
+
 const LandingPage = () => {
+  const [activeSection, setActiveSection] = useState(0)
   const { t } = useTranslation()
   const { data, lang } = useLoaderData<typeof loader>()
   const isLoading = useIsPending(data)
@@ -32,50 +35,55 @@ const LandingPage = () => {
         <Suspense fallback={null}>
           <Await resolve={data} errorElement={<p>Failed to load data</p>}>
             {([, benefits, multiply]) => (
-              <SnapScroll
-                ref={snapRef}
-                sections={[
-                  {
-                    id: 'hero',
-                    content: (
-                      <Hero
-                        header={<Header />}
-                        action={<ContactModal label={t('cta.getInTouch')} />}
-                        socials={<SocialLinks variant="icons" />}
-                      />
-                    ),
-                  },
-                  {
-                    id: 'benefits',
-                    enter: benefitsEnter,
-                    leave: benefitsLeave,
-                    content: (
-                      <Benefits
-                        locale={lang}
-                        title={benefits.title}
-                        description={benefits.description}
-                        benefits={benefits.benefits}
-                      />
-                    ),
-                  },
-                  {
-                    id: 'multiply',
-                    enter: multiplyEnter,
-                    leave: multiplyLeave,
-                    content: (
-                      <Multiply
-                        items={multiply}
-                        footer={
-                          <>
-                            <ContactModal label={t('cta.getInTouch')} />
-                            <Footer onScrollTop={() => snapRef.current?.goTo(0)} />
-                          </>
-                        }
-                      />
-                    ),
-                  },
-                ]}
-              />
+              <>
+                <div className={styles.header} data-active={activeSection === 0 ? 'true' : 'false'}>
+                  <Header menuBackground={<Background variant="menu" />} />
+                </div>
+                <SnapScroll
+                  ref={snapRef}
+                  onActiveChange={setActiveSection}
+                  sections={[
+                    {
+                      id: 'hero',
+                      content: (
+                        <Hero
+                          action={<ContactModal label={t('cta.getInTouch')} />}
+                          socials={<SocialLinks variant="icons" />}
+                        />
+                      ),
+                    },
+                    {
+                      id: 'benefits',
+                      enter: benefitsEnter,
+                      leave: benefitsLeave,
+                      content: (
+                        <Benefits
+                          locale={lang}
+                          title={benefits.title}
+                          description={benefits.description}
+                          benefits={benefits.benefits}
+                        />
+                      ),
+                    },
+                    {
+                      id: 'multiply',
+                      enter: multiplyEnter,
+                      leave: multiplyLeave,
+                      content: (
+                        <Multiply
+                          items={multiply}
+                          footer={
+                            <>
+                              <ContactModal label={t('cta.getInTouch')} />
+                              <Footer onScrollTop={() => snapRef.current?.goTo(0)} />
+                            </>
+                          }
+                        />
+                      ),
+                    },
+                  ]}
+                />
+              </>
             )}
           </Await>
         </Suspense>

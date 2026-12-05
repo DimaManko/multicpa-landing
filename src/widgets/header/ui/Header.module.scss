@@ -76,7 +76,8 @@
     padding: 0;
     overflow-y: auto;
     border: 0;
-    background-color: #560080;
+    background-color: transparent;
+    isolation: isolate;
     color: $color-yellow;
 }
 
@@ -89,6 +90,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 16px 20px;
+    position: relative;
+    z-index: 1;
 }
 
 .closeButton {
@@ -102,6 +105,8 @@
     align-items: center;
     gap: 48px;
     padding: 80px 20px 48px;
+    position: relative;
+    z-index: 1;
 }
 
 .mobileNav {

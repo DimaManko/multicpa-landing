@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -9,7 +10,11 @@ import { SocialLinks } from '@/shared/ui/social-links'
 
 import styles from './Header.module.scss'
 
-export function Header() {
+type HeaderProps = {
+  menuBackground?: ReactNode
+}
+
+export function Header({ menuBackground }: HeaderProps) {
   const { t } = useTranslation()
   const menuId = useId()
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -92,6 +97,7 @@ export function Header() {
         aria-label={t('header.navigation')}
         onClose={() => setIsMenuOpen(false)}
       >
+        {menuBackground}
         <div className={styles.menuHeader}>
           <Link
             to={getHomePath()}

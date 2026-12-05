@@ -6,7 +6,7 @@ import snake from '@/shared/assets/img/hero-snake.png'
 import styles from './Hero.module.scss'
 
 type HeroProps = {
-  header: ReactNode
+  header?: ReactNode
   action?: ReactNode
   socials?: ReactNode
 }
@@ -17,7 +17,7 @@ export function Hero({ header, action, socials }: HeroProps) {
 
   return (
     <section className={styles.screen} aria-labelledby="hero-title">
-      <div className={styles.header}>{header}</div>
+      {header && <div className={styles.header}>{header}</div>}
 
       <div className={styles.content}>
         <div className={styles.copy}>

@@ -3,15 +3,15 @@ import { useTranslation } from 'react-i18next'
 import { Await, useLoaderData } from 'react-router'
 
 import { Background } from '@/widgets/background'
-import { Benefits } from '@/widgets/benefits'
+import { Benefits, benefitsEnter, benefitsLeave } from '@/widgets/benefits'
 import { Footer } from '@/widgets/footer'
 import { Header } from '@/widgets/header'
 import { Hero } from '@/widgets/hero'
-import { Multiply } from '@/widgets/multiply'
+import { Multiply, multiplyEnter, multiplyLeave } from '@/widgets/multiply'
 import { Preloader } from '@/widgets/preloader'
+import { ContactModal } from '@/features/contact-form'
 import type { SnapScrollHandle } from '@/features/snap-scroll'
 import { SnapScroll } from '@/features/snap-scroll'
-import { Button } from '@/shared/ui/button'
 import { SocialLinks } from '@/shared/ui/social-links'
 
 import type { loader } from './model/loader'
@@ -40,13 +40,15 @@ const LandingPage = () => {
                     content: (
                       <Hero
                         header={<Header />}
-                        action={<Button disabled>{t('cta.getInTouch')}</Button>}
+                        action={<ContactModal label={t('cta.getInTouch')} />}
                         socials={<SocialLinks variant="icons" />}
                       />
                     ),
                   },
                   {
                     id: 'benefits',
+                    enter: benefitsEnter,
+                    leave: benefitsLeave,
                     content: (
                       <Benefits
                         locale={lang}
@@ -58,10 +60,17 @@ const LandingPage = () => {
                   },
                   {
                     id: 'multiply',
+                    enter: multiplyEnter,
+                    leave: multiplyLeave,
                     content: (
                       <Multiply
                         items={multiply}
-                        footer={<Footer onScrollTop={() => snapRef.current?.goTo(0)} />}
+                        footer={
+                          <>
+                            <ContactModal label={t('cta.getInTouch')} />
+                            <Footer onScrollTop={() => snapRef.current?.goTo(0)} />
+                          </>
+                        }
                       />
                     ),
                   },

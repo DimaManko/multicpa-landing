@@ -11,6 +11,9 @@
 }
 
 .modal {
+  box-sizing: border-box;
+  min-width: 0;
+  flex-shrink: 0;
   width: min(100%, $modal-width);
   position: relative;
   margin: auto;
@@ -108,5 +111,12 @@
   .closing,
   .closing .modal {
     animation-duration: 0.01ms;
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .modal {
+    padding: 48px 20px 32px;
+    gap: 24px;
   }
 }

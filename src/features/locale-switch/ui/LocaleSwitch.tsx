@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 
@@ -15,19 +16,26 @@ export function LocaleSwitch({ className }: Props) {
 
   return (
     <nav className={rootClassName} aria-label={t('header.language')}>
-      {LOCALES.map((lang) => {
+      {LOCALES.map((lang, index) => {
         const isActive = lang === i18n.language
 
         return (
-          <Link
-            key={lang}
-            className={isActive ? `${styles.link} ${styles.active}` : styles.link}
-            to={lang === 'en' ? '/' : `/${lang}`}
-            lang={lang}
-            aria-current={isActive ? 'true' : undefined}
-          >
-            {lang.toUpperCase()}
-          </Link>
+          <Fragment key={lang}>
+            {index > 0 && (
+              <span className={styles.separator} aria-hidden="true">
+                /
+              </span>
+            )}
+
+            <Link
+              className={isActive ? `${styles.link} ${styles.active}` : styles.link}
+              to={lang === 'en' ? '/' : `/${lang}`}
+              lang={lang}
+              aria-current={isActive ? 'true' : undefined}
+            >
+              {lang === 'en' ? 'ENG' : 'РУС'}
+            </Link>
+          </Fragment>
         )
       })}
     </nav>

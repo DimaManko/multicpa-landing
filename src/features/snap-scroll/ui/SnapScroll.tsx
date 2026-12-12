@@ -22,6 +22,7 @@ export function SnapScroll({ sections, onActiveChange, ref }: Props) {
       {sections.map(({ id, content }, index) => (
         <div
           key={id}
+          id={id}
           className={styles.section}
           data-snap-section=""
           inert={isEnabled && index !== activeIndex}

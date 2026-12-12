@@ -1,0 +1,20 @@
+.header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 20;
+}
+
+.header[data-active="false"] {
+    display: none;
+}
+
+@media (max-width: $breakpoint-md) {
+    .header {
+        position: fixed;
+        background-color: #560080;
+    }
+
+    .header[data-active="false"] {
+        display: block;
+    }
+}

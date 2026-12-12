@@ -12,6 +12,7 @@ import { Preloader } from '@/widgets/preloader'
 import { ContactModal } from '@/features/contact-form'
 import type { SnapScrollHandle } from '@/features/snap-scroll'
 import { SnapScroll } from '@/features/snap-scroll'
+import { Button } from '@/shared/ui/button'
 import { SocialLinks } from '@/shared/ui/social-links'
 
 import type { loader } from './model/loader'
@@ -26,6 +27,21 @@ const LandingPage = () => {
   const isLoading = useIsPending(data)
   const [isPreloaderDone, setIsPreloaderDone] = useState(false)
   const snapRef = useRef<SnapScrollHandle>(null)
+  const handleHomeClick = () => {
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      document.getElementById('hero')?.scrollIntoView({
+        block: 'start',
+        behavior: 'auto',
+      })
+      return
+    }
+
+    snapRef.current?.goTo(0)
+  }
+  const [isContactOpen, setIsContactOpen] = useState(false)
+
+  const openContact = () => setIsContactOpen(true)
+  const closeContact = () => setIsContactOpen(false)
 
   return (
     <Background>
@@ -37,7 +53,10 @@ const LandingPage = () => {
             {([, benefits, multiply]) => (
               <>
                 <div className={styles.header} data-active={activeSection === 0 ? 'true' : 'false'}>
-                  <Header menuBackground={<Background variant="menu" />} />
+                  <Header
+                    menuBackground={<Background variant="menu" />}
+                    onHomeClick={handleHomeClick}
+                  />
                 </div>
                 <SnapScroll
                   ref={snapRef}
@@ -47,8 +66,9 @@ const LandingPage = () => {
                       id: 'hero',
                       content: (
                         <Hero
-                          action={<ContactModal label={t('cta.getInTouch')} />}
+                          action={<Button onClick={openContact}>{t('cta.getInTouch')}</Button>}
                           socials={<SocialLinks variant="icons" />}
+                          isActive={activeSection === 0}
                         />
                       ),
                     },
@@ -72,17 +92,14 @@ const LandingPage = () => {
                       content: (
                         <Multiply
                           items={multiply}
-                          footer={
-                            <>
-                              <ContactModal label={t('cta.getInTouch')} />
-                              <Footer onScrollTop={() => snapRef.current?.goTo(0)} />
-                            </>
-                          }
+                          onCtaClick={openContact}
+                          footer={<Footer onScrollTop={() => snapRef.current?.goTo(0)} />}
                         />
                       ),
                     },
                   ]}
                 />
+                <ContactModal isOpen={isContactOpen} onClose={closeContact} />
               </>
             )}
           </Await>

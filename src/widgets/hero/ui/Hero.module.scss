@@ -82,9 +82,14 @@
     grid-area: 1 / 1;
     height: 1lh;
     white-space: nowrap;
-    animation-duration: 3.6s;
+    animation-duration: 6s;
+    animation-play-state: paused;
     animation-timing-function: ease-out;
     animation-iteration-count: infinite;
+}
+
+.screen[data-playing="true"] .word {
+    animation-play-state: running;
 }
 
 .word:nth-child(1) {
@@ -102,16 +107,16 @@
 @keyframes heroProfit {
 
     0%,
-    27.7778% {
+    28.3333% {
         transform: translateY(0);
     }
 
-    33.3333% {
+    30.8333% {
         transform: translateY(100%);
     }
 
-    33.334%,
-    94.4444% {
+    30.834%,
+    97.5% {
         transform: translateY(-100%);
     }
 
@@ -123,16 +128,16 @@
 @keyframes heroGrowth {
 
     0%,
-    27.7778% {
+    30.8333% {
         transform: translateY(100%);
     }
 
     33.3333%,
-    61.1111% {
+    61.6667% {
         transform: translateY(0);
     }
 
-    66.6667%,
+    64.1667%,
     100% {
         transform: translateY(-100%);
     }
@@ -141,15 +146,16 @@
 @keyframes heroSkills {
 
     0%,
-    61.1111% {
+    64.1667% {
         transform: translateY(100%);
     }
 
     66.6667%,
-    94.4444% {
+    95% {
         transform: translateY(0);
     }
 
+    97.5%,
     100% {
         transform: translateY(-100%);
     }

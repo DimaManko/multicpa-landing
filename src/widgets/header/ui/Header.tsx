@@ -12,9 +12,10 @@ import styles from './Header.module.scss'
 
 type HeaderProps = {
   menuBackground?: ReactNode
+  onHomeClick?: () => void
 }
 
-export function Header({ menuBackground }: HeaderProps) {
+export function Header({ menuBackground, onHomeClick }: HeaderProps) {
   const { t } = useTranslation()
   const menuId = useId()
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -33,6 +34,11 @@ export function Header({ menuBackground }: HeaderProps) {
 
   const closeMenu = () => {
     dialogRef.current?.close()
+  }
+
+  const handleHomeClick = () => {
+    closeMenu()
+    onHomeClick?.()
   }
 
   useEffect(() => {
@@ -64,7 +70,12 @@ export function Header({ menuBackground }: HeaderProps) {
 
   return (
     <header className={styles.header}>
-      <Link to={getHomePath()} className={styles.brand} aria-label={t('header.home')}>
+      <Link
+        to={`${getHomePath()}#hero`}
+        className={styles.brand}
+        aria-label={t('header.home')}
+        onClick={handleHomeClick}
+      >
         <Logo />
       </Link>
 

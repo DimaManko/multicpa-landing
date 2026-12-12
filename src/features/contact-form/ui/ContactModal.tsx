@@ -1,6 +1,6 @@
-import { useId, useState } from 'react'
+import { useId } from 'react'
+import { useTranslation } from 'react-i18next'
 
-import { Button } from '@/shared/ui/button'
 import { Modal } from '@/shared/ui/modal'
 
 import ContactForm from './ContactForm'
@@ -8,26 +8,21 @@ import ContactForm from './ContactForm'
 import styles from './ContactModal.module.scss'
 
 type Props = {
-  label: string
+  isOpen: boolean
+  onClose: () => void
 }
 
-const ContactModal = ({ label }: Props) => {
+const ContactModal = ({ isOpen, onClose }: Props) => {
   const titleId = useId()
-  const [isOpen, setIsOpen] = useState(false)
-
-  const close = () => setIsOpen(false)
+  const { t } = useTranslation()
 
   return (
-    <>
-      <Button onClick={() => setIsOpen(true)}>{label}</Button>
-
-      <Modal isOpen={isOpen} onClose={close} labelledBy={titleId} closeLabel="Close">
-        <h2 id={titleId} className={styles.title}>
-          Contact us
-        </h2>
-        <ContactForm onClose={close} />
-      </Modal>
-    </>
+    <Modal isOpen={isOpen} onClose={onClose} labelledBy={titleId} closeLabel={t('modal.close')}>
+      <h2 id={titleId} className={styles.title}>
+        {t('form.title')}
+      </h2>
+      <ContactForm onClose={onClose} />
+    </Modal>
   )
 }
 

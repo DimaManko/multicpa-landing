@@ -4,17 +4,17 @@
 }
 
 .link {
-  color: $color-white;
+  color: $color-yellow;
+  text-decoration: underline;
   font-family: $font-family-base;
   font-size: $font-size-menu;
   font-weight: $font-weight-bold;
   line-height: $font-line-single;
-  text-decoration: none;
 }
 
 .active {
-  color: $color-yellow;
-  text-decoration: underline;
+  color: $color-white;
+  text-decoration: none;
 }
 
 .separator {

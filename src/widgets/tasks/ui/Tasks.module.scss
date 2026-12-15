@@ -112,3 +112,120 @@
         opacity: 1;
     }
 }
+
+.label {
+    display: contents;
+}
+
+.illustration {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+@media (max-width: $breakpoint-md) {
+    .screen {
+        height: 100svh;
+        overflow: hidden;
+    }
+
+    .container {
+        box-sizing: border-box;
+        height: 100%;
+        min-height: 0;
+        padding: 79px 0 20px;
+        gap: 50px;
+    }
+
+    .label {
+        display: flex;
+        flex-shrink: 0;
+        order: 1;
+        justify-content: center;
+        color: $color-yellow;
+    }
+
+    .label>* {
+        margin: 0;
+        font-size: 20px;
+        line-height: 18px;
+        letter-spacing: 0;
+        text-align: center;
+    }
+
+    .grid {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+        gap: 20px;
+        margin: 0;
+        padding: 0 16px 20px;
+        overflow-y: auto;
+    }
+
+    .intro {
+        flex: 0 0 auto;
+        min-height: 500px;
+        padding-top: 20px;
+        background: linear-gradient(45deg,
+                #220032 0%,
+                #560080 56%,
+                #9500dc 100%);
+    }
+
+    .description {
+        padding: 0 10px;
+        font-size: 20px;
+        line-height: 24px;
+        white-space: normal;
+    }
+
+    .illustration {
+        flex: 0 0 auto;
+        width: 100%;
+        aspect-ratio: 360.96 / 325.33;
+        margin-top: 34px;
+    }
+
+    .image {
+        flex: none;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+    }
+
+    .cards {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .column {
+        display: contents;
+    }
+
+    .card {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        min-height: 144px;
+        gap: 10px;
+        padding: 10px 10px 20px;
+        overflow: visible;
+    }
+
+    .title {
+        font-size: 28px;
+        line-height: 28px;
+    }
+
+    .text {
+        font-size: 20px;
+        line-height: 24px;
+        opacity: 0.9;
+    }
+}

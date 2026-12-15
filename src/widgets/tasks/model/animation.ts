@@ -25,9 +25,7 @@ const easeOut = (progress: number) => {
 
 export const tasksEnter = (element: HTMLElement) => {
   const intro = element.querySelector<HTMLElement>(`.${styles.intro}`)
-  const [middle, right] = element.querySelectorAll<HTMLElement>(
-    `.${styles.column}`,
-  )
+  const [middle, right] = element.querySelectorAll<HTMLElement>(`.${styles.column}`)
 
   if (!intro || !middle || !right) {
     return

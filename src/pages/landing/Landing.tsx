@@ -6,7 +6,6 @@ import { Benefits, benefitsEnter, benefitsLeave } from '@/widgets/benefits'
 import { Footer } from '@/widgets/footer'
 import { Multiply, multiplyEnter, multiplyLeave } from '@/widgets/multiply'
 import { Preloader } from '@/widgets/preloader'
-import { ContactModal } from '@/features/contact-form'
 import type { SnapScrollHandle } from '@/features/snap-scroll'
 import { SnapScroll } from '@/features/snap-scroll'
 
@@ -50,12 +49,7 @@ const LandingPage = () => {
                     content: (
                       <Multiply
                         items={multiply}
-                        footer={
-                          <>
-                            <ContactModal label="Contact us" />
-                            <Footer onScrollTop={() => snapRef.current?.goTo(0)} />
-                          </>
-                        }
+                        footer={<Footer onScrollTop={() => snapRef.current?.goTo(0)} />}
                       />
                     ),
                   },

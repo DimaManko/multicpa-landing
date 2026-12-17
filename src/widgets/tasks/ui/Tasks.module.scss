@@ -102,7 +102,6 @@
     line-height: 24px;
     letter-spacing: 0;
     opacity: 0.7;
-    transition: opacity 200ms ease;
     margin-block-start: 10px;
 }
 
@@ -115,7 +114,11 @@
     color: #fee97d;
 }
 
-@media (hover: hover) {
+@media (min-width: 769px) {
+    .text {
+        transition: opacity 200ms ease;
+    }
+
     .card:hover .text {
         opacity: 1;
     }

@@ -111,10 +111,10 @@ export function Header({ menuBackground, onHomeClick }: HeaderProps) {
         {menuBackground}
         <div className={styles.menuHeader}>
           <Link
-            to={getHomePath()}
+            to={`${getHomePath()}#hero`}
             className={styles.brand}
             aria-label={t('header.home')}
-            onClick={closeMenu}
+            onClick={handleHomeClick}
           >
             <Logo />
           </Link>

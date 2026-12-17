@@ -6,6 +6,7 @@ import { Benefits, benefitsEnter, benefitsLeave } from '@/widgets/benefits'
 import { Footer } from '@/widgets/footer'
 import { Multiply, multiplyEnter, multiplyLeave } from '@/widgets/multiply'
 import { Preloader } from '@/widgets/preloader'
+import { Tasks, tasksEnter } from '@/widgets/tasks'
 import type { SnapScrollHandle } from '@/features/snap-scroll'
 import { SnapScroll } from '@/features/snap-scroll'
 
@@ -17,45 +18,58 @@ const LandingPage = () => {
   const isLoading = useIsPending(data)
   const [isPreloaderDone, setIsPreloaderDone] = useState(false)
   const snapRef = useRef<SnapScrollHandle>(null)
+  const [activeSection, setActiveSection] = useState(0)
+
+  const isTasksActive = isPreloaderDone && activeSection === 0
 
   return (
-    <Background>
+    <Background isDimmed={isTasksActive} isPlain={isTasksActive}>
       <Preloader isLoading={isLoading} onFinish={() => setIsPreloaderDone(true)} />
 
       {isPreloaderDone && (
         <Suspense fallback={null}>
           <Await resolve={data} errorElement={<p>Failed to load data</p>}>
-            {([, benefits, multiply]) => (
-              <SnapScroll
-                ref={snapRef}
-                sections={[
-                  {
-                    id: 'benefits',
-                    enter: benefitsEnter,
-                    leave: benefitsLeave,
-                    content: (
-                      <Benefits
-                        locale={lang}
-                        title={benefits.title}
-                        description={benefits.description}
-                        benefits={benefits.benefits}
-                      />
-                    ),
-                  },
-                  {
-                    id: 'multiply',
-                    enter: multiplyEnter,
-                    leave: multiplyLeave,
-                    content: (
-                      <Multiply
-                        items={multiply}
-                        footer={<Footer onScrollTop={() => snapRef.current?.goTo(0)} />}
-                      />
-                    ),
-                  },
-                ]}
-              />
-            )}
+            {([tasks, benefits, multiply]) => {
+              return (
+                <SnapScroll
+                  ref={snapRef}
+                  onActiveChange={setActiveSection}
+                  sections={[
+                    {
+                      id: 'tasks',
+                      enter: tasksEnter,
+                      content: (
+                        <Tasks locale={lang} description={tasks.description} tiles={tasks.tiles} />
+                      ),
+                    },
+                    {
+                      id: 'benefits',
+                      enter: benefitsEnter,
+                      leave: benefitsLeave,
+                      content: (
+                        <Benefits
+                          locale={lang}
+                          title={benefits.title}
+                          description={benefits.description}
+                          benefits={benefits.benefits}
+                        />
+                      ),
+                    },
+                    {
+                      id: 'multiply',
+                      enter: multiplyEnter,
+                      leave: multiplyLeave,
+                      content: (
+                        <Multiply
+                          items={multiply}
+                          footer={<Footer onScrollTop={() => snapRef.current?.goTo(0)} />}
+                        />
+                      ),
+                    },
+                  ]}
+                />
+              )
+            }}
           </Await>
         </Suspense>
       )}

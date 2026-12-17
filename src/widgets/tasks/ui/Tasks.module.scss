@@ -9,7 +9,8 @@
     flex-direction: column;
     height: 100%;
     min-height: 0;
-    padding-block: 20px 29px;
+    padding-block: 60px 29px;
+    padding-inline: 48px;
     gap: 21px;
 }
 
@@ -54,6 +55,7 @@
     width: 100%;
     object-fit: contain;
     object-position: center bottom;
+    user-select: none;
 }
 
 .cards {
@@ -101,6 +103,12 @@
     letter-spacing: 0;
     opacity: 0.7;
     transition: opacity 200ms ease;
+    margin-block-start: 10px;
+}
+
+.title,
+.text {
+    overflow-wrap: anywhere;
 }
 
 .highlight {
@@ -122,6 +130,7 @@
     flex: 1;
     min-height: 0;
     width: 100%;
+    margin-top: 26px;
 }
 
 @media (max-width: $breakpoint-md) {
@@ -227,5 +236,6 @@
         font-size: 20px;
         line-height: 24px;
         opacity: 0.9;
+        margin-block-start: 0;
     }
 }

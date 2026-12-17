@@ -59,15 +59,17 @@
   filter: blur(100px);
 }
 
-.screen[data-plain="true"] {
-  background-image: none;
-  background-color: #560080;
+@media (max-width: $breakpoint-md) {
+  .screen[data-plain="true"] {
+    background-image: none;
+    background-color: #560080;
 
-  &::after {
-    opacity: 0;
-  }
+    &::after {
+      opacity: 0;
+    }
 
-  .grid {
-    display: none;
+    .grid {
+      display: none;
+    }
   }
 }

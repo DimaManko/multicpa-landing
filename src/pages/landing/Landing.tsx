@@ -20,8 +20,10 @@ const LandingPage = () => {
   const snapRef = useRef<SnapScrollHandle>(null)
   const [activeSection, setActiveSection] = useState(0)
 
+  const isTasksActive = isPreloaderDone && activeSection === 0
+
   return (
-    <Background isPlain={activeSection === 0}>
+    <Background isDimmed={isTasksActive} isPlain={isTasksActive}>
       <Preloader isLoading={isLoading} onFinish={() => setIsPreloaderDone(true)} />
       {isPreloaderDone && (
         <Suspense fallback={null}>
@@ -35,7 +37,9 @@ const LandingPage = () => {
                     {
                       id: 'tasks',
                       enter: tasksEnter,
-                      content: <Tasks description={tasks.description} tiles={tasks.tiles} />,
+                      content: (
+                        <Tasks locale={lang} description={tasks.description} tiles={tasks.tiles} />
+                      ),
                     },
                     {
                       id: 'benefits',

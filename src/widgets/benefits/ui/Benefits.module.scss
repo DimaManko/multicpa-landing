@@ -120,6 +120,10 @@
 }
 
 @media (max-width: 1200px) {
+  .snake {
+    display: none;
+  }
+
   .cardsRu {
     margin-top: clamp(52px, calc(78svh - 494px), 208px);
   }

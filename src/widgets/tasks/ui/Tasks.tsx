@@ -37,7 +37,7 @@ export function Tasks({ description, tiles, locale }: Props) {
             </picture>
           </div>
 
-          <div className={styles.cards}>
+          <div className={styles.cards} data-snap-scrollable>
             {[
               { id: 'first-column', items: tiles.slice(0, 2) },
               { id: 'second-column', items: tiles.slice(2) },

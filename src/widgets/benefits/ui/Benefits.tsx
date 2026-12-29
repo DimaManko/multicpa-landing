@@ -74,7 +74,10 @@ export function Benefits({ locale, title, description, benefits }: Props) {
           draggable={false}
           data-anim="snake"
         />
-        <ul className={styles.cards} data-anim="cards">
+        <ul
+          className={locale === 'ru' ? `${styles.cards} ${styles.cardsRu}` : styles.cards}
+          data-anim="cards"
+        >
           {benefits.map((benefit) => (
             <li className={styles.card} key={benefit}>
               {benefit}

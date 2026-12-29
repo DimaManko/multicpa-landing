@@ -119,6 +119,16 @@
   }
 }
 
+@media (max-width: 1200px) {
+  .snake {
+    display: none;
+  }
+
+  .cardsRu {
+    margin-top: clamp(52px, calc(78svh - 494px), 208px);
+  }
+}
+
 @media (max-width: $breakpoint-lg) {
   .snake {
     top: 340px;
@@ -149,7 +159,7 @@
     height: auto;
     min-height: 100svh;
     padding:
-      clamp(30px, calc(2.67vw + 19.5px), 40px)
+      clamp(80px, calc(10.67vw + 38.1px), 120px)
       clamp(16px, calc(2.13vw + 7.6px), 24px)
       clamp(32px, calc(4.27vw + 15.2px), 48px);
   }

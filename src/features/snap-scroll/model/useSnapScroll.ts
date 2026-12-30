@@ -38,6 +38,40 @@ const isEditable = (target: EventTarget | null): boolean =>
 const isInsideModal = (target: EventTarget | null): boolean =>
   target instanceof Element && target.closest('[aria-modal="true"]') !== null
 
+const canScrollInside = (event: Event): boolean => {
+  if (!(event instanceof WheelEvent) || !(event.target instanceof Element)) {
+    return false
+  }
+
+  const container = event.target.closest<HTMLElement>('[data-snap-scrollable]')
+
+  if (!container) {
+    return false
+  }
+
+  const { overflowY } = window.getComputedStyle(container)
+
+  if (overflowY !== 'auto' && overflowY !== 'scroll') {
+    return false
+  }
+
+  const maxScrollTop = container.scrollHeight - container.clientHeight
+
+  if (maxScrollTop <= 1) {
+    return false
+  }
+
+  if (event.deltaY > 0) {
+    return container.scrollTop < maxScrollTop - 1
+  }
+
+  if (event.deltaY < 0) {
+    return container.scrollTop > 1
+  }
+
+  return false
+}
+
 export const useSnapScroll = (
   sections: SnapSection[],
   onActiveChange?: (index: number) => void,
@@ -199,7 +233,9 @@ export const useSnapScroll = (
       tolerance: 10,
       preventDefault: true,
       ignoreCheck: (event) =>
-        (event instanceof WheelEvent && event.ctrlKey) || isInsideModal(event.target),
+        (event instanceof WheelEvent && event.ctrlKey) ||
+        isInsideModal(event.target) ||
+        canScrollInside(event),
       onUp: () => handleStep(1),
       onDown: () => handleStep(-1),
       onStop: () => {

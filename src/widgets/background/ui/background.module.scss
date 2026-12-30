@@ -58,3 +58,18 @@
   background-color: $color-yellow;
   filter: blur(100px);
 }
+
+@media (max-width: $breakpoint-md) {
+  .screen[data-plain="true"] {
+    background-image: none;
+    background-color: #560080;
+
+    &::after {
+      opacity: 0;
+    }
+
+    .grid {
+      display: none;
+    }
+  }
+}
